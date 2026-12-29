@@ -4,13 +4,24 @@
   "packageRules": [
     {
       "description": "Hold hono below 5. @get-bb/plugin-sdk peer-requires hono ^4.11.9, so hono 5 cannot be installed next to it. Lift this rule (delete it here, once, for every repo) when a stable @get-bb/plugin-sdk accepts hono 5 as a peer.",
-      "matchPackageNames": ["hono"],
+      "matchPackageNames": [
+        "hono"
+      ],
       "allowedVersions": "<5"
     },
     {
       "description": "@get-bb/plugin-sdk is pinned to exactly the SDK that the latest stable bb release ships (bb 0.52.0 ships 0.6.255). A newer SDK would build plugins that the stable bb cannot run, so Renovate opens no PR for it unless someone ticks it on the Dependency Dashboard. The coordinator bumps it by hand once, when a stable bb ships the newer SDK.",
-      "matchPackageNames": ["@get-bb/plugin-sdk"],
+      "matchPackageNames": [
+        "@get-bb/plugin-sdk"
+      ],
       "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Hold @semantic-release/git below 12. Version 12 peer-requires @semantic-release/core, which semantic-release 26.0.2 does not provide (26.0.3 does), and CI skips the release job on PRs, so a mismatch would first show on a release. Lift this rule when semantic-release is on 26.0.3 or later in the repos that release with it (bb-gh-copilot, bb-preservere).",
+      "matchPackageNames": [
+        "@semantic-release/git"
+      ],
+      "allowedVersions": "<12"
     }
   ]
 }
