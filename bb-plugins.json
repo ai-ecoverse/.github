@@ -3,21 +3,21 @@
   "description": "Holds shared by the bb plugin repos (bb-audio, bb-auggie, bb-boat, bb-decisions, bb-droid, bb-gh-copilot, bb-preservere, bb-unfurl). Use as: extends [\"github>ai-ecoverse/slicc-shared-web\", \"github>ai-ecoverse/.github:bb-plugins\"].",
   "packageRules": [
     {
-      "description": "Hold hono below 5. @get-bb/plugin-sdk peer-requires hono ^4.11.9, so hono 5 cannot be installed next to it. Lift this rule (delete it here, once, for every repo) when a stable @get-bb/plugin-sdk accepts hono 5 as a peer.",
+      "description": "Hold hono below 5. Reason: @get-bb/plugin-sdk peer-requires hono ^4.11.9 (still true for SDK 0.6.348), so hono 5 cannot be installed beside it. Ends when a @get-bb/plugin-sdk release accepts hono 5 as a peer (npm view @get-bb/plugin-sdk peerDependencies.hono). The bb-* plugins coordinator (thread thr_5p6zx9eyrb) checks that at every reminder and deletes this rule here, once, for every repo.",
       "matchPackageNames": [
         "hono"
       ],
       "allowedVersions": "<5"
     },
     {
-      "description": "@get-bb/plugin-sdk is pinned to exactly the SDK that the latest stable bb release ships (bb 0.52.0 ships 0.6.255). A newer SDK would build plugins that the stable bb cannot run, so Renovate opens no PR for it unless someone ticks it on the Dependency Dashboard. The coordinator bumps it by hand once, when a stable bb ships the newer SDK.",
+      "description": "@get-bb/plugin-sdk is pinned to exactly the SDK the latest stable bb ships (bb 0.52.1 ships 0.6.343), so Renovate opens no PR for a newer one unless someone ticks it on the Dependency Dashboard. Ends, for each new pin, when a stable bb ships a newer SDK (npm view bb-app dist-tags.latest, then PLUGIN_SDK_VERSION in that package). The bb-* plugins coordinator (thread thr_5p6zx9eyrb) checks that at every reminder and bumps the pin in every repo by hand, once.",
       "matchPackageNames": [
         "@get-bb/plugin-sdk"
       ],
       "dependencyDashboardApproval": true
     },
     {
-      "description": "Hold @semantic-release/git below 12. Version 12 peer-requires @semantic-release/core, which semantic-release 26.0.2 does not provide (26.0.3 does), and CI skips the release job on PRs, so a mismatch would first show on a release. Lift this rule when semantic-release is on 26.0.3 or later in the repos that release with it (bb-gh-copilot, bb-preservere).",
+      "description": "Hold @semantic-release/git below 12. Reason: 12 peer-requires @semantic-release/core, which semantic-release 26.0.2 does not provide (26.0.3 does), and CI skips the release job on PRs, so a mismatch would first show on a release. Ends when slicc-shared-web drops its own hold on semantic-release below 26.0.3 and bb-gh-copilot and bb-preservere are on it. The bb-* plugins coordinator (thread thr_5p6zx9eyrb) checks that at every reminder; the PM (thread thr_hab2nhvn8g) owns the shared hold.",
       "matchPackageNames": [
         "@semantic-release/git"
       ],
